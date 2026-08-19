@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manjusha Reddy — Product Designer & UX</title>
+  <meta name="description" content="Portfolio of Manjusha Reddy. Product Designer who likes to make things make sense. UX thinking, visual design, and technology." />
+  
+  <!-- Favicon SVG -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- Subtle Noise Grain Overlay -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Custom Cursor Elements -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+  <div class="custom-cursor-follower" id="cursorFollower" aria-hidden="true"></div>
+
+  <!-- Animated Brand Loader Screen -->
+  <div class="loader-overlay" id="loaderOverlay">
+    <div class="loader-content">
+      <h1 class="loader-brand">MANJUSHA</h1>
+      <svg class="loader-brush-svg" viewBox="0 0 300 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="loader-brush-path" d="M10 20 Q 75 5, 150 25 T 290 18" stroke="#7928ca" stroke-width="10" stroke-linecap="round" />
+      </svg>
+      <div class="loader-monogram">MR</div>
+      <div class="loader-tagline">PRODUCT DESIGN • UX • VISUAL</div>
+      <div class="loader-counter-wrap">
+        <div class="loader-counter" id="loaderCounter">00</div>
+      </div>
+      <div class="loader-bar-bg">
+        <div class="loader-bar-fill" id="loaderBarFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Sticky Navigation Bar (Work | About | Playground) -->
+  <div class="navbar-wrapper">
+    <nav class="navbar" id="mainNavbar" aria-label="Main Navigation">
+      <a href="#hero" class="nav-brand" data-cursor="link">
+        <span class="brand-dot"></span>
+        Manjusha
+      </a>
+
+      <ul class="nav-links">
+        <li class="nav-item"><a href="#work" data-cursor="link">Work</a></li>
+        <li class="nav-item"><a href="#about" data-cursor="link">About</a></li>
+        <li class="nav-item"><a href="#playground" data-cursor="link">Playground</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Sound FX Toggle -->
+        <button class="nav-action-btn" id="soundToggleBtn" title="Toggle sound cues" aria-label="Toggle audio effects">
+          <span id="soundIcon">🔊</span>
+        </button>
+
+        <!-- CTA Button -->
+        <a href="#contact" class="btn btn-primary nav-cta magnetic-btn" data-cursor="link">Let's Talk ↗</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+    
+    <!-- ==========================================================================
+         01 HERO SECTION
+         ========================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left Column: Headline & Supporting Text -->
+          <div class="hero-content-col">
+            <h1 class="hero-main-heading">
+              Product Designer who likes to make things <span class="highlight-sense">make sense.</span>
+            </h1>
+
+            <p class="hero-supporting-text">
+              I design thoughtful digital experiences by combining UX thinking, visual design, technology, and curiosity.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#work" class="btn btn-primary magnetic-btn" data-cursor="link">
+                View My Work ↗
+              </a>
+              <a href="#contact" class="btn btn-secondary magnetic-btn" data-cursor="link">
+                Let's Talk ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Floating Canvas Collage (2 Polaroids) -->
+          <div class="hero-visual-canvas" id="heroCanvas">
+            <!-- Top Polaroid: Painting Artwork -->
+            <div class="floating-layer polaroid-card hero-art-polaroid" data-speed="12" data-rotate="6" data-cursor="art">
+              <div class="washi-tape top-right pink"></div>
+              <img src="assets/images/paint.jpg" alt="Lavender Sunset Artwork by Manjusha" />
+              <div class="polaroid-caption">"yes, I paint too :)"</div>
+            </div>
+
+            <!-- Bottom Polaroid: Profile Portrait Photo -->
+            <div class="floating-layer polaroid-card hero-profile-polaroid" data-speed="16" data-rotate="-6" data-cursor="link">
+              <div class="washi-tape top-left purple"></div>
+              <img src="assets/images/Me.jpeg" alt="Manjusha Reddy Profile Photo" />
+              <div class="polaroid-caption">"yep, that's me :)"</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ==========================================================================
+         COMPACT PERSONALITY INTRODUCTION
+         ========================================================================== -->
+    <div class="container personality-callout-wrap">
+      <div class="personality-callout-box">
+        <div>
+          <h2 class="personality-callout-title">I like making things.</h2>
+          <p class="personality-callout-text">
+            Digital products, paintings, experiments, and occasionally things that don't need to exist.
+          </p>
+        </div>
+        <span class="sticker purple" style="font-size: 0.85rem;">UI/UX • Art • Maker</span>
+      </div>
+    </div>
+
+
+    <!-- ==========================================================================
+         02 SELECTED WORK (UNIFIED FLAGSHIP 3 PROJECTS)
+         ========================================================================== -->
+    <section class="selected-work-section" id="work">
+      <div class="container">
+        <div class="section-header-wrap">
+          <span class="section-tag">SELECTED WORK</span>
+          <h2 class="section-title">Case Studies & Product Systems</h2>
+        </div>
+
+        <!-- 01 — SUPPLIX (HERO PROJECT) -->
+        <article class="supplix-hero-card" data-cursor="project">
+          <div class="supplix-grid">
+            <div>
+              <div class="project-meta-tags">
+                <span class="project-tag-pill">01 / PRODUCT DESIGN</span>
+                <span class="project-tag-pill">UX STRATEGY</span>
+                <span class="project-tag-pill">UI DESIGN</span>
+              </div>
+              <h3 class="supplix-title">SUPPLIX</h3>
+              <h4 class="supplix-subtitle">B2B Supplier Discovery & Comparison Platform</h4>
+              <p class="supplix-desc">
+                Helping retailers discover, compare, and evaluate verified suppliers without the usual sourcing chaos, fragmented catalogs, and opaque quote negotiations.
+              </p>
+
+              <div style="margin-bottom: 2rem;">
+                <div style="font-family: var(--font-mono); font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.5rem;">CORE WORKFLOW:</div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <span class="sticker cobalt" style="font-size: 0.75rem; background: #1e293b; color: #38bdf8; border-color: #38bdf8;">Discover</span>
+                  <span style="color: #64748b; font-weight: 900;">→</span>
+                  <span class="sticker cobalt" style="font-size: 0.75rem; background: #1e293b; color: #38bdf8; border-color: #38bdf8;">Compare</span>
+                  <span style="color: #64748b; font-weight: 900;">→</span>
+                  <span class="sticker cobalt" style="font-size: 0.75rem; background: #1e293b; color: #38bdf8; border-color: #38bdf8;">Evaluate</span>
+                  <span style="color: #64748b; font-weight: 900;">→</span>
+                  <span class="sticker cobalt" style="font-size: 0.75rem; background: #1e293b; color: #38bdf8; border-color: #38bdf8;">Decide</span>
+                </div>
+              </div>
+
+              <button class="btn btn-primary magnetic-btn" data-case-study="supplix" data-cursor="link" style="background: #0055ff; border-color: white;">
+                View Case Study ↗
+              </button>
+            </div>
+
+            <div class="supplix-mockup-wrap">
+              <img src="assets/images/Supplix_Hero_Mockup_1920x1080.jpg" alt="SuppliX Supplier Discovery SaaS Interface" />
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 — COLLEGE ERP REDESIGN (MATCHING SUPPLIX & FINFLOW) -->
+        <article class="erp-hero-card" data-cursor="project">
+          <div class="supplix-grid">
+            <div>
+              <div class="project-meta-tags">
+                <span class="project-tag-pill" style="background: rgba(121,40,202,0.3); color: #d8b4fe;">02 / UX REDESIGN</span>
+                <span class="project-tag-pill">INFORMATION ARCHITECTURE</span>
+                <span class="project-tag-pill">UX/UI</span>
+              </div>
+              <h3 style="color: white;">COLLEGE ERP REDESIGN</h3>
+              <h4 style="font-size: 1.2rem; font-weight: 700; color: #a855f7; margin-bottom: 1.25rem;">
+                Redesigning a complex university ERP into a clearer, student-first experience.
+              </h4>
+              <p style="font-size: 1.1rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 2rem;">
+                Redesigned a complex university ERP into a clearer, student-centered experience with priority-based navigation, subject-wise attendance tracking, intuitive timetables, and a dashboard focused on students’ everyday academic needs.
+              </p>
+
+              <div style="margin-bottom: 2rem;">
+                <div style="font-family: var(--font-mono); font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.5rem;">KEY DESIGN PILLARS:</div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <span class="sticker purple" style="font-size: 0.75rem; background: #281b47; color: #d8b4fe; border-color: #a855f7;">Attendance Radial Rings</span>
+                  <span style="color: #64748b; font-weight: 900;">•</span>
+                  <span class="sticker purple" style="font-size: 0.75rem; background: #281b47; color: #d8b4fe; border-color: #a855f7;">Timeline Schedule</span>
+                  <span style="color: #64748b; font-weight: 900;">•</span>
+                  <span class="sticker purple" style="font-size: 0.75rem; background: #281b47; color: #d8b4fe; border-color: #a855f7;">3-Click Registration</span>
+                </div>
+              </div>
+
+              <button class="btn btn-primary magnetic-btn" data-case-study="college-erp" data-cursor="link" style="background: var(--color-purple); border-color: white;">
+                View Case Study ↗
+              </button>
+            </div>
+
+            <div class="supplix-mockup-wrap">
+              <img src="assets/images/KLERP_ERP_GenZ_Hero_Mockup.jpg" alt="College ERP University Dashboard Redesign" />
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 — SIMPLPAY -->
+        <article class="finflow-card" data-cursor="project">
+          <div class="supplix-grid">
+            <div>
+              <div class="project-meta-tags">
+                <span class="project-tag-pill" style="background: rgba(255,46,147,0.2); color: #ff85c0;"> 03 / UI/UX</span>
+                <span class="project-tag-pill">SECONDARY RESEARCH</span>
+                <span class="project-tag-pill">TEAM PROJECT</span>
+              </div>
+              <h3 style="font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 900; margin-bottom: 0.4rem;">SIMPLPAY</h3>
+              <h4 style="font-size: 1.15rem; font-weight: 700; color: #38bdf8; margin-bottom: 1.25rem;">
+                 Making digital payments simpler, clearer, and easier to navigate.
+              </h4>
+              <p style="font-size: 1.05rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 2rem;">
+                 A collaborative digital payment experience designed to simplify everyday transactions through clear user flows, intuitive interactions, and consistent high-fidelity UI design.
+              </p>
+
+              <button class="btn btn-primary magnetic-btn" data-case-study="simplpay" data-cursor="link" style="background: var(--color-cobalt); border-color: white;">
+                View Case Study ↗
+              </button>
+            </div>
+
+            <div class="supplix-mockup-wrap">
+              <img src="assets/images/simplpay_hero_page_1920x1080.jpg" alt="SIMPLPAY Digital Payment Experience" />
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         03 ABOUT ME SECTION & 4-TIER SKILLS
+         ========================================================================== -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <span class="section-tag">ABOUT ME</span>
+            <h2 class="about-headline">Hey, I'm Manjusha.</h2>
+            
+            <p class="about-paragraph">
+              I’m a Computer Science student who found my sweet spot between technology, people, and visual design.
+            </p>
+            <p class="about-paragraph">
+              I enjoy understanding why people struggle with products, turning messy problems into clear experiences, and bringing visual creativity into digital products.
+            </p>
+
+            <!-- Creative Passion Badges -->
+            <div class="about-interests-chips">
+              <span class="about-chip">🎨 Painting</span>
+              <span class="about-chip">🌀 Mandala Art</span>
+              <span class="about-chip">🍾 Bottle Painting</span>
+              <span class="about-chip">🛠 DIY Crafts</span>
+              <span class="about-chip">✏️ Sketching</span>
+              <span class="about-chip">💡 Visual Experiments</span>
+            </div>
+
+            <div class="flex gap-2 items-center">
+              <button class="btn btn-primary magnetic-btn" data-open-resume data-cursor="link">
+                View Resume ↗
+              </button>
+              <a href="#contact" class="btn btn-secondary magnetic-btn" data-cursor="link">
+                Let's Talk →
+              </a>
+            </div>
+          </div>
+
+          <!-- 4-Bucket Categorized Skills -->
+          <div>
+            <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 1.25rem;">Skills & Capabilities</h3>
+            <div class="skills-categorized-grid" id="skillsCategorizedGrid">
+              <!-- Rendered dynamically via js/app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         04 HOW I WORK (COMPACT 5-STEP FRAMEWORK)
+         ========================================================================== -->
+    <section class="process-section" id="process">
+      <div class="container">
+        <div>
+          <span class="section-tag">METHODOLOGY</span>
+          <h2 class="section-title">How I work</h2>
+          <p style="font-size: 1.05rem; color: var(--text-secondary); max-width: 600px; margin-top: 0.5rem;">
+            A practical, user-centered framework for turning ambiguity into tested, functional design solutions.
+          </p>
+        </div>
+
+        <div class="process-compact-track">
+          <div class="process-compact-card">
+            <span class="process-step-num">01 / DISCOVERY</span>
+            <h3 class="process-step-title">Understand</h3>
+            <p class="process-step-desc">Deconstruct the core problem, user needs, business objectives, and constraints.</p>
+          </div>
+
+          <div class="process-compact-card">
+            <span class="process-step-num">02 / SYNTHESIS</span>
+            <h3 class="process-step-title">Define</h3>
+            <p class="process-step-desc">Synthesize research into actionable problem statements, user journeys, and IA.</p>
+          </div>
+
+          <div class="process-compact-card">
+            <span class="process-step-num">03 / IDEATION</span>
+            <h3 class="process-step-title">Explore</h3>
+            <p class="process-step-desc">Sketch divergent ideas, low-fi wireframes, and test architectural alternatives.</p>
+          </div>
+
+          <div class="process-compact-card">
+            <span class="process-step-num">04 / CRAFT</span>
+            <h3 class="process-step-title">Design</h3>
+            <p class="process-step-desc">Craft pixel-precise design systems, UI components, and responsive flows.</p>
+          </div>
+
+          <div class="process-compact-card">
+            <span class="process-step-num">05 / VALIDATION</span>
+            <h3 class="process-step-title">Test</h3>
+            <p class="process-step-desc">Validate prototypes with real users, gather feedback, and iterate before handoff.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         05 BEYOND UI / PLAYGROUND
+         ========================================================================== -->
+    <section class="playground-section" id="playground">
+      <div class="container">
+        <div style="margin-bottom: 2.5rem;">
+          <span class="section-tag" style="color: var(--color-pink);">STUDIO EXPERIMENTS</span>
+          <h2 class="section-title">Playground</h2>
+          <p style="font-size: 1.15rem; font-weight: 700; color: var(--color-purple); margin-top: 0.35rem;">
+            Because apparently designing screens wasn't enough.
+          </p>
+        </div>
+
+        <!-- Filter Category Tabs -->
+        <div class="playground-tabs-row">
+          <button class="playground-tab-btn active" data-category="all">All Explorations</button>
+          <button class="playground-tab-btn" data-category="art">Art (Painting • Mandala • Bottle Art)</button>
+          <button class="playground-tab-btn" data-category="experiments">Experiments (Sketches • AI • Type)</button>
+          <button class="playground-tab-btn" data-category="diy">DIY & Handmade</button>
+        </div>
+
+        <!-- Dynamic Studio Grid -->
+        <div class="playground-grid-container" id="playgroundGrid">
+          <!-- Populated dynamically via js/creativeGallery.js -->
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         06 CONTACT & FOOTER
+         ========================================================================== -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <span class="section-tag" style="color: var(--color-coral);">GET IN TOUCH</span>
+            <h2 class="contact-headline">
+              Have a problem worth solving?
+            </h2>
+            <a href="mailto:manjushareddy.design@gmail.com" class="contact-cta-link" data-cursor="link">
+              Let's make something. ↗
+            </a>
+
+            <div class="flex gap-2 items-center flex-wrap mt-2">
+              <button class="btn btn-primary magnetic-btn" id="copyEmailBtn" data-cursor="link">
+                ✉️ Copy Email
+              </button>
+              <a href="mailto:manjushareddy.design@gmail.com" class="btn btn-secondary magnetic-btn" data-cursor="link">
+                Say Hello →
+              </a>
+            </div>
+
+            <!-- Social Links -->
+            <div style="display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;">
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="btn-outline-pill" style="text-decoration: none;" data-cursor="link">LinkedIn ↗</a>
+              <a href="https://behance.net" target="_blank" rel="noopener noreferrer" class="btn-outline-pill" style="text-decoration: none;" data-cursor="link">Behance ↗</a>
+              <a href="https://figma.com" target="_blank" rel="noopener noreferrer" class="btn-outline-pill" style="text-decoration: none;" data-cursor="link">Figma ↗</a>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-outline-pill" style="text-decoration: none;" data-cursor="link">GitHub ↗</a>
+            </div>
+          </div>
+
+          <!-- Clean Message Form -->
+          <div style="background: white; border: var(--border-ink); border-radius: var(--radius-xl); padding: 2.5rem; box-shadow: var(--shadow-xl);">
+            <h3 style="font-size: 1.5rem; font-weight: 900; margin-bottom: 0.4rem;">Send a Message</h3>
+            <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+              Have an internship, project opportunity, or design challenge? Let's connect.
+            </p>
+
+            <form id="contactForm">
+              <div class="mb-2">
+                <label style="display: block; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.35rem;">YOUR NAME</label>
+                <input type="text" required placeholder="Alex Rivera" style="width: 100%; padding: 0.85rem 1rem; border: var(--border-ink); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.95rem;" />
+              </div>
+              <div class="mb-2">
+                <label style="display: block; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.35rem;">YOUR EMAIL</label>
+                <input type="email" required placeholder="alex@company.com" style="width: 100%; padding: 0.85rem 1rem; border: var(--border-ink); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.95rem;" />
+              </div>
+              <div class="mb-2">
+                <label style="display: block; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.35rem;">MESSAGE</label>
+                <textarea rows="4" required placeholder="Tell me about your product, team, or opportunity..." style="width: 100%; padding: 0.85rem 1rem; border: var(--border-ink); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.95rem; resize: vertical;"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary magnetic-btn" style="width: 100%;" data-cursor="link">
+                Send Message 🚀
+              </button>
+            </form>
+
+            <div id="formSuccessMessage" style="display: none; text-align: center; padding: 2rem 0;">
+              <span style="font-size: 3rem;">🎉</span>
+              <h4 style="font-size: 1.3rem; font-weight: 900; margin: 0.5rem 0;">Message Sent!</h4>
+              <p style="color: var(--text-secondary); font-size: 0.95rem;">Thanks for reaching out! I'll get back to you soon.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">Manjusha Reddy</div>
+          <div class="footer-tagline">PRODUCT DESIGN • UX • VISUAL CRAFT</div>
+        </div>
+        <div class="handwritten" style="font-size: 1.35rem; color: #ffb4d6;">
+          "Made with curiosity, too many ideas & lots of Figma."
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Manjusha Reddy. All rights reserved.</div>
+        <div>
+          <a href="#hero" style="color: var(--bg-cream); text-decoration: none;" data-cursor="link">Back to Top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Floating Back to Top Button -->
+  <button class="back-to-top-btn" id="backToTopBtn" title="Back to top" aria-label="Back to top">
+    ↑
+  </button>
+
+
+  <!-- ==========================================================================
+       EDITORIAL CASE STUDY MODAL
+       ========================================================================== -->
+  <div class="modal-overlay" id="caseStudyModal" role="dialog" aria-modal="true">
+    <div class="case-study-container">
+      <button class="modal-close-btn" id="caseStudyCloseBtn" title="Close Case Study" aria-label="Close Case Study">✕</button>
+      <div id="caseStudyModalContent">
+        <!-- Injected dynamically via js/caseStudyModal.js -->
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==========================================================================
+       FULLSCREEN ARTWORK LIGHTBOX MODAL
+       ========================================================================== -->
+  <div class="lightbox-modal" id="artworkLightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-container">
+      <div class="lightbox-img-area">
+        <img id="lightboxImg" src="" alt="Artwork Preview" />
+      </div>
+      <div class="lightbox-info-area">
+        <div>
+          <button class="lightbox-close" id="lightboxCloseBtn" title="Close lightbox">✕</button>
+          <span class="sticker pink" style="margin-top: 1rem;">STUDIO EXPLORATION</span>
+          <h3 id="lightboxTitle" style="font-size: 1.8rem; font-weight: 900; margin: 0.75rem 0 0.25rem;">Title</h3>
+          <p id="lightboxMedium" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Medium</p>
+          <p id="lightboxYear" style="font-family: var(--font-hand); font-size: 1.3rem; color: var(--color-pink); margin-bottom: 1.25rem;">Year</p>
+          <p id="lightboxDesc" style="font-size: 1rem; color: var(--text-secondary); line-height: 1.7;">Description</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==========================================================================
+       RESUME MODAL
+       ========================================================================== -->
+  <div class="modal-overlay" id="resumeModal" role="dialog" aria-modal="true">
+  <div class="case-study-container"
+       style="max-width: 800px; padding: 3rem; background: white;">
+
+    <button class="modal-close-btn"
+            id="closeResumeBtn"
+            style="position: absolute; top: 1.5rem; right: 1.5rem; margin: 0;">
+      ✕
+    </button>
+
+    <!-- HEADER -->
+    <div class="flex justify-between items-center flex-wrap gap-2 mb-4">
+      <div>
+        <span class="sticker purple mb-2">CURRICULUM VITAE</span>
+
+        <h2 style="font-size: 2.2rem; font-weight: 900;">
+          Manjusha Reddy
+        </h2>
+
+        <p style="
+          font-family: var(--font-mono);
+          font-size: 0.85rem;
+          color: var(--color-purple);
+        ">
+          Product Designer • UX/UI Designer
+        </p>
+      </div>
+
+     <a href="assets/images/Manjusha_Reddy_Resume.pdf"
+   class="btn btn-primary"
+   download
+   data-cursor="link">
+  Download Resume 📄
+</a>
+    </div>
+
+
+    <!-- EDUCATION -->
+    <div style="margin-bottom: 2rem;">
+      <h4 style="
+        font-size: 1.15rem;
+        font-weight: 800;
+        border-bottom: 2px solid var(--text-primary);
+        padding-bottom: 0.35rem;
+        margin-bottom: 0.75rem;
+      ">
+        EDUCATION
+      </h4>
+
+      <div class="flex justify-between items-start">
+        <div>
+          <strong>
+            Bachelor of Technology in Computer Science & Engineering
+          </strong>
+
+          <p style="
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+          ">
+            K L Deemed to be University
+          </p>
+        </div>
+
+        <span class="mono-tag" style="color: var(--text-muted);">
+          2023 – 2027
+        </span>
+      </div>
+    </div>
+
+
+    <!-- SELECTED PROJECTS -->
+    <div style="margin-bottom: 2rem;">
+      <h4 style="
+        font-size: 1.15rem;
+        font-weight: 800;
+        border-bottom: 2px solid var(--text-primary);
+        padding-bottom: 0.35rem;
+        margin-bottom: 0.75rem;
+      ">
+        SELECTED PRODUCT CASE STUDIES
+      </h4>
+
+      <ul style="
+        padding-left: 1.25rem;
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        line-height: 1.7;
+      ">
+
+        <li>
+          <strong>Supplix — B2B Supplier Discovery & Comparison Platform</strong>
+          — Designed a supplier discovery and comparison experience that helps
+          retailers evaluate suppliers based on price, MOQ, delivery time,
+          ratings, and other sourcing factors.
+        </li>
+
+        <li>
+          <strong>College ERP Redesign — Student Academic Portal</strong>
+          — Redesigned a complex university ERP by simplifying its information
+          architecture and prioritizing subject-wise attendance, timetables,
+          academic performance, exams, fees, and frequently used student services.
+        </li>
+
+        <li>
+          <strong>SimplPay — Expense Splitting & Payment Experience</strong>
+          — Collaborated on a team-based product design project focused on
+          simplifying expense splitting and making shared payments easier to
+          understand and manage.
+        </li>
+
+      </ul>
+    </div>
+
+
+    <!-- UX / PRODUCT SKILLS -->
+    <div style="margin-bottom: 2rem;">
+      <h4 style="
+        font-size: 1.15rem;
+        font-weight: 800;
+        border-bottom: 2px solid var(--text-primary);
+        padding-bottom: 0.35rem;
+        margin-bottom: 0.75rem;
+      ">
+        PRODUCT & UX SKILLS
+      </h4>
+
+      <p style="
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+      ">
+        User Research, User Interviews, Survey Design, Empathy Mapping,
+        Personas, User Journey Mapping, Information Architecture,
+        User Flows, Problem Solving, Design Thinking, Wireframing,
+        Prototyping, Usability Testing, Interaction Design,
+        Design Systems, Product Lifecycle, Agile Basics,
+        User Stories
+      </p>
+    </div>
+
+
+    <!-- DESIGN TOOLS -->
+    <div style="margin-bottom: 2rem;">
+      <h4 style="
+        font-size: 1.15rem;
+        font-weight: 800;
+        border-bottom: 2px solid var(--text-primary);
+        padding-bottom: 0.35rem;
+        margin-bottom: 0.75rem;
+      ">
+        DESIGN TOOLS
+      </h4>
+
+      <p style="
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+      ">
+        Figma, FigJam, Canva, UXPressia, DTP,
+        Wireframing, Prototyping, Design Systems
+      </p>
+    </div>
+
+
+    <!-- TECHNICAL SKILLS -->
+    <div style="margin-bottom: 2rem;">
+      <h4 style="
+        font-size: 1.15rem;
+        font-weight: 800;
+        border-bottom: 2px solid var(--text-primary);
+        padding-bottom: 0.35rem;
+        margin-bottom: 0.75rem;
+      ">
+        TECHNICAL SKILLS
+      </h4>
+
+      <p style="
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+      ">
+        HTML, CSS, JavaScript, React.js
+      </p>
+    </div>
+
+
+    <!-- ADDITIONAL TOOLS -->
+    <div>
+      <h4 style="
+        font-size: 1.15rem;
+        font-weight: 800;
+        border-bottom: 2px solid var(--text-primary);
+        padding-bottom: 0.35rem;
+        margin-bottom: 0.75rem;
+      ">
+        ADDITIONAL TOOLS
+      </h4>
+
+      <p style="
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+      ">
+        Notion, Google Analytics
+      </p>
+    </div>
+
+  </div>
+</div>
+
+
+  <!-- JavaScript Modules -->
+  <script src="js/portfolioData.js"></script>
+  <script src="js/soundFX.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/loader.js"></script>
+  <script src="js/caseStudyModal.js"></script>
+  <script src="js/creativeGallery.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

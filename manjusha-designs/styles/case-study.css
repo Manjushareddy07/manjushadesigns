@@ -1,0 +1,357 @@
+/* ==========================================================================
+   MANJUSHA DESIGNS — EDITORIAL CASE STUDY MODAL (14 SECTIONS)
+   ========================================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 16, 24, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: var(--z-modal);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+  overflow-y: auto;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.case-study-container {
+  background: var(--bg-cream);
+  width: 100%;
+  max-width: 1200px;
+  border-radius: var(--radius-xl);
+  border: 2px solid #181523;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.4);
+  position: relative;
+  overflow: hidden;
+  margin-top: 2rem;
+  margin-bottom: 4rem;
+  transform: translateY(30px) scale(0.98);
+  transition: transform 0.4s var(--ease-spring);
+}
+
+.modal-overlay.active .case-study-container {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close-btn {
+  position: sticky;
+  top: 1.5rem;
+  right: 1.5rem;
+  float: right;
+  z-index: 100;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #181523;
+  color: white;
+  border: 2px solid white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--transition-spring), background var(--transition-fast);
+  margin-bottom: -48px;
+  margin-right: 1.5rem;
+}
+
+.modal-close-btn:hover {
+  transform: scale(1.1) rotate(90deg);
+  background: var(--color-coral);
+}
+
+/* Case Study Hero Banner */
+.cs-hero-banner {
+  background: linear-gradient(135deg, #181523 0%, #2b1f48 100%);
+  color: white;
+  padding: 5rem 4rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.cs-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-purple-light);
+  background: rgba(121, 40, 202, 0.4);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1.25rem;
+}
+
+.cs-title {
+  font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 1rem;
+}
+
+.cs-subtitle {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #d1c8e8;
+  max-width: 780px;
+  margin-bottom: 2.5rem;
+  line-height: 1.4;
+}
+
+.cs-metadata-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.cs-meta-item strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #9d94b8;
+  margin-bottom: 0.25rem;
+}
+
+.cs-meta-item span {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* Editorial Layout with Sticky TOC Sidebar */
+.cs-editorial-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  position: relative;
+}
+
+.cs-sidebar {
+  padding: 3rem 1.5rem 3rem 2.5rem;
+  border-right: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  height: fit-content;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.cs-toc-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.cs-toc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cs-toc-link {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius-xs);
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cs-toc-link:hover, .cs-toc-link.active {
+  background: var(--color-purple-light);
+  color: var(--color-purple);
+  font-weight: 700;
+}
+
+.cs-content-body {
+  padding: 3.5rem 4rem 5rem;
+  background: white;
+}
+
+.cs-section-block {
+  margin-bottom: 5.5rem;
+  scroll-margin-top: 3rem;
+}
+
+.cs-section-header {
+  margin-bottom: 2rem;
+}
+
+.cs-section-num {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--color-purple);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.cs-section-heading {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.cs-paragraph {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+/* Callout Box */
+.cs-callout {
+  background: var(--bg-soft-lavender);
+  border-left: 4px solid var(--color-purple);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 1.5rem 2rem;
+  margin: 2rem 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.cs-callout strong {
+  color: var(--color-purple);
+}
+
+/* Persona Cards */
+.persona-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.persona-card {
+  background: var(--bg-cream);
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sticker);
+}
+
+.persona-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.persona-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--color-purple-light);
+  border: var(--border-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.persona-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.persona-role {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Architecture Tree & Flow Visual */
+.cs-diagram-box {
+  background: #fbfaff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  margin: 2rem 0;
+}
+
+.cs-flow-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 1.5rem 0;
+}
+
+.cs-flow-step-item {
+  background: white;
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-sticker);
+}
+
+.cs-flow-arrow {
+  color: var(--color-purple);
+  font-weight: 900;
+  font-size: 1.2rem;
+}
+
+/* Screenshot Display */
+.cs-image-showcase {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+  margin: 2rem 0;
+  display: block;
+}
+
+.cs-image-caption {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 0.5rem;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .cs-editorial-layout {
+    grid-template-columns: 1fr;
+  }
+  .cs-sidebar {
+    display: none;
+  }
+  .cs-content-body {
+    padding: 2.5rem 1.5rem;
+  }
+  .cs-hero-banner {
+    padding: 3rem 1.5rem 2.5rem;
+  }
+  .persona-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,387 @@
+/* ==========================================================================
+   MANJUSHA DESIGNS — DESIGN SYSTEM & TOKENS
+   A digital sketchbook × creative studio × UI/UX portfolio
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  /* --- Base Surfaces --- */
+  --bg-cream: #faf7f2;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-alt: #fdfbf7;
+  --bg-soft-lavender: #f4effd;
+  --bg-soft-peach: #fdf1ec;
+  --bg-soft-butter: #fdf9e7;
+  --bg-soft-mint: #eef9f4;
+  --bg-dark: #121018;
+
+  /* --- Text & Ink --- */
+  --text-primary: #181523;
+  --text-secondary: #5a546d;
+  --text-muted: #8b859e;
+  --text-inverted: #faf7f2;
+
+  /* --- Brand Accent Palette --- */
+  --color-purple: #7928ca;
+  --color-purple-light: #f1e5fc;
+  --color-purple-glow: rgba(121, 40, 202, 0.25);
+
+  --color-cobalt: #0055ff;
+  --color-cobalt-light: #e6efff;
+  --color-cobalt-glow: rgba(0, 85, 255, 0.22);
+
+  --color-coral: #ff4d4f;
+  --color-coral-light: #ffecec;
+  --color-coral-glow: rgba(255, 77, 79, 0.25);
+
+  --color-orange: #ff7a00;
+  --color-orange-light: #fff2e6;
+  --color-orange-glow: rgba(255, 122, 0, 0.25);
+
+  --color-pink: #ff2e93;
+  --color-pink-light: #ffe6f3;
+  --color-pink-glow: rgba(255, 46, 147, 0.25);
+
+  --color-green: #10b981;
+  --color-green-light: #e6f9f2;
+  --color-green-glow: rgba(16, 185, 129, 0.22);
+
+  --color-yellow: #f59e0b;
+  --color-yellow-light: #fef3c7;
+
+  /* --- Active Dynamic Accent (Morphs with mood palette) --- */
+  --accent-current: var(--color-purple);
+  --accent-current-light: var(--color-purple-light);
+  --accent-current-glow: var(--color-purple-glow);
+
+  /* --- Section Thematic Accents --- */
+  --accent-ux: #7928ca;
+  --accent-visual: #ff7a00;
+  --accent-art: #ff2e93;
+  --accent-diy: #10b981;
+  --accent-experiments: #0055ff;
+
+  /* --- Borders & Outlines --- */
+  --border-subtle: rgba(24, 21, 35, 0.08);
+  --border-medium: rgba(24, 21, 35, 0.16);
+  --border-strong: #181523;
+  --border-ink: 2px solid #181523;
+  --border-dashed: 2px dashed rgba(24, 21, 35, 0.2);
+
+  /* --- Typography Families --- */
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: 'Caveat', cursive, sans-serif;
+  --font-mono: 'Space Grotesk', monospace, sans-serif;
+
+  /* --- Shadows & Elevations --- */
+  --shadow-sm: 0 2px 8px rgba(24, 21, 35, 0.04);
+  --shadow-md: 0 8px 24px rgba(24, 21, 35, 0.08);
+  --shadow-lg: 0 20px 48px -12px rgba(24, 21, 35, 0.14);
+  --shadow-xl: 0 32px 64px -16px rgba(24, 21, 35, 0.2);
+  --shadow-polaroid: 0 16px 36px rgba(24, 21, 35, 0.15), 0 4px 12px rgba(24, 21, 35, 0.08);
+  --shadow-sticker: 4px 4px 0px #181523;
+  --shadow-sticker-lg: 6px 6px 0px #181523;
+
+  /* --- Radii --- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 36px;
+  --radius-pill: 9999px;
+  --radius-blob-1: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  --radius-blob-2: 40% 60% 70% 30% / 40% 70% 30% 60%;
+
+  /* --- Transitions --- */
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 180ms var(--ease-smooth);
+  --transition-normal: 300ms var(--ease-smooth);
+  --transition-spring: 450ms var(--ease-spring);
+  --transition-slow: 600ms var(--ease-out);
+
+  /* --- Z-Index Hierarchy --- */
+  --z-bg: -1;
+  --z-base: 1;
+  --z-card: 10;
+  --z-sticky: 100;
+  --z-nav: 500;
+  --z-overlay: 1000;
+  --z-modal: 2000;
+  --z-toast: 3000;
+  --z-cursor: 9999;
+}
+
+/* --- Theme Overrides (Interactive Theme Modes) --- */
+body[data-mood="lavender"] {
+  --bg-cream: #f6f2fd;
+  --accent-current: var(--color-purple);
+  --accent-current-light: var(--color-purple-light);
+  --accent-current-glow: var(--color-purple-glow);
+}
+
+body[data-mood="peach"] {
+  --bg-cream: #fef4ee;
+  --accent-current: var(--color-coral);
+  --accent-current-light: var(--color-coral-light);
+  --accent-current-glow: var(--color-coral-glow);
+}
+
+body[data-mood="butter"] {
+  --bg-cream: #fdfae9;
+  --accent-current: var(--color-orange);
+  --accent-current-light: var(--color-orange-light);
+  --accent-current-glow: var(--color-orange-glow);
+}
+
+body[data-mood="mint"] {
+  --bg-cream: #f0faf5;
+  --accent-current: var(--color-green);
+  --accent-current-light: var(--color-green-light);
+  --accent-current-glow: var(--color-green-glow);
+}
+
+body[data-mood="cobalt"] {
+  --bg-cream: #f0f5fe;
+  --accent-current: var(--color-cobalt);
+  --accent-current-light: var(--color-cobalt-light);
+  --accent-current-glow: var(--color-cobalt-glow);
+}
+
+/* --- Reset & Global Baseline --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-cream);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  transition: background-color var(--transition-slow);
+}
+
+/* --- Paper Grain Texture Overlay --- */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 99;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* --- Selection Highlight --- */
+::selection {
+  background: var(--color-purple-light);
+  color: var(--color-purple);
+}
+
+/* --- Typography Utilities --- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.handwritten {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  color: var(--color-purple);
+  line-height: 1.1;
+}
+
+.mono-tag {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* --- Reusable Sticker, Badge & Tape Utility Styles --- */
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: var(--border-ink);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: white;
+  box-shadow: var(--shadow-sticker);
+  transform: rotate(-1.5deg);
+  transition: transform var(--transition-spring), box-shadow var(--transition-spring);
+  user-select: none;
+}
+
+.sticker:hover {
+  transform: rotate(1.5deg) scale(1.05);
+  box-shadow: var(--shadow-sticker-lg);
+}
+
+.sticker.purple { background: var(--color-purple-light); color: var(--color-purple); }
+.sticker.cobalt { background: var(--color-cobalt-light); color: var(--color-cobalt); }
+.sticker.coral { background: var(--color-coral-light); color: var(--color-coral); }
+.sticker.orange { background: var(--color-orange-light); color: var(--color-orange); }
+.sticker.pink { background: var(--color-pink-light); color: var(--color-pink); }
+.sticker.green { background: var(--color-green-light); color: var(--color-green); }
+.sticker.yellow { background: var(--color-yellow-light); color: var(--color-yellow); }
+
+/* Washi Tape Effect */
+.washi-tape {
+  position: absolute;
+  height: 24px;
+  width: 90px;
+  background: rgba(255, 235, 175, 0.85);
+  backdrop-filter: blur(2px);
+  border-left: 2px dashed rgba(24, 21, 35, 0.2);
+  border-right: 2px dashed rgba(24, 21, 35, 0.2);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+  z-index: 15;
+  pointer-events: none;
+}
+
+.washi-tape.top-left {
+  top: -10px;
+  left: 20px;
+  transform: rotate(-8deg);
+}
+
+.washi-tape.top-right {
+  top: -10px;
+  right: 20px;
+  transform: rotate(6deg);
+}
+
+.washi-tape.purple {
+  background: rgba(230, 210, 255, 0.85);
+}
+
+.washi-tape.pink {
+  background: rgba(255, 215, 235, 0.85);
+}
+
+.washi-tape.green {
+  background: rgba(210, 245, 230, 0.85);
+}
+
+/* Polaroid Card Container */
+.polaroid-card {
+  background: white;
+  padding: 16px 16px 28px 16px;
+  border-radius: 4px;
+  box-shadow: var(--shadow-polaroid);
+  border: 1px solid rgba(24, 21, 35, 0.08);
+  position: relative;
+  transition: transform var(--transition-spring), box-shadow var(--transition-normal);
+}
+
+.polaroid-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-xl);
+}
+
+/* Button & Interactive Styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition-spring);
+  border: none;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background: var(--text-primary);
+  color: var(--bg-cream);
+  border: 2px solid var(--text-primary);
+  box-shadow: var(--shadow-sticker);
+}
+
+.btn-primary:hover {
+  background: var(--accent-current);
+  border-color: var(--text-primary);
+  color: white;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: var(--shadow-sticker-lg);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--text-primary);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-sticker);
+}
+
+.btn-secondary:hover {
+  background: var(--accent-current-light);
+  color: var(--text-primary);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: var(--shadow-sticker-lg);
+}
+
+.btn-outline-pill {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-medium);
+  padding: 0.6rem 1.2rem;
+  font-size: 0.85rem;
+}
+
+.btn-outline-pill:hover {
+  border-color: var(--text-primary);
+  background: white;
+}
+
+/* Layout Container */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.container-narrow {
+  max-width: 960px;
+}
+
+.container-wide {
+  max-width: 1440px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+}
